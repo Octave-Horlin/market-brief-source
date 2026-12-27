@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+node_modules/
+.DS_Store
+web/data/latest.json
+*.tmp

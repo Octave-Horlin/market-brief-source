@@ -1,0 +1,15 @@
+{
+  "name": "market-brief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:worker": "node tests/worker.mjs",
+    "test:dom": "node tests/dom.cjs",
+    "test:ui": "node tests/ui.cjs"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12",
+    "playwright": "1.62.1"
+  }
+}

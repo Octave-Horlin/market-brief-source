@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {onRequestPost} from "../functions/api/ask.js";
+const q=(token,body={question:"Taux ?" })=>new Request("https://test.invalid/api/ask",{method:"POST",headers:{Authorization:"Bearer "+token},body:JSON.stringify(body)});
+const env={AI:{run:async()=>({response:"Les notes parlent des taux [1]."})},CHAT_TOKEN:"private",AI_MODEL:"test-only",ASSETS:{fetch:async()=>new Response(JSON.stringify({updated_at:new Date().toISOString(),articles:[{title:"Fed policy",source:"Fed",published:"2026-12-26",category:"macro",watch:"watch rates",url:"https://example.org/a",score:7}]}))}};
+assert.equal((await onRequestPost({request:q("private"),env:{}})).status,503);
+assert.equal((await onRequestPost({request:q("wrong"),env})).status,403);
+assert.equal((await onRequestPost({request:q("private",{question:""}),env})).status,400);
+let r=await onRequestPost({request:q("private"),env});assert.equal(r.status,200);assert.equal((await r.json()).sources[0].url,"https://example.org/a");
+assert.equal((await onRequestPost({request:q("private"),env:{...env,AI:{run:async()=>{throw new Error("quota")}}}})).status,503);
+console.log("Worker: missing configuration, authorization, input validation, citations, quota fallback — PASS (mock only)");
