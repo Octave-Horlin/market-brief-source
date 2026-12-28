@@ -17,18 +17,20 @@ python -m http.server 8765 --directory web
 ```
 Ouvrir http://localhost:8765. Le bouton Actualiser relit le dernier relevé disponible. Il n'exécute pas la collecte du serveur. Aucun service externe ne reçoit une question en mode local.
 
-## Code ouvert, données privées
+## Démonstration publique et collecte personnelle séparée
 
-Ce dépôt public contient uniquement le code source et les tests. La collecte réelle, les relevés générés et le déploiement du tableau de bord personnel restent dans un environnement privé séparé. Le workflow public teste le code sans collecter ni publier de données. Aucun accès, jeton, mot de passe ou relevé réel n'est inclus.
+La [version publique](https://octave-horlin.github.io/market-brief-source/) utilise GitHub Pages et un collecteur indépendant alimenté exclusivement par des flux publics autorisés. Elle publie des titres et liens directs, avec attribution et sans textes d’articles, extraits, paramètres de suivi ni abonnements personnels. Le clic ouvre le site éditeur : ses propres conditions et abonnements s’appliquent.
 
-Pour une installation personnelle indépendante : le Worker Cloudflare protège toutes les routes et les fichiers si `run_worker_first` est activé. Configurer `MARKET_BRIEF_PASSWORD` comme secret (au moins 24 caractères aléatoires), et au besoin `MARKET_BRIEF_USERNAME` (par défaut `reader`). Sans secret valide, toutes les requêtes sont refusées. Désactiver les URL de prévisualisation et ne jamais publier de données ou de secrets dans les commits, les logs ou les artefacts GitHub publics. L'accès aux sources payantes et l'utilisation des données restent soumis aux droits applicables.
+La collecte personnelle, le Worker privé et ses secrets restent complètement séparés ; le workflow Pages n'y accède jamais. La démonstration publique ne requiert ni clé ni connexion, et la recherche et la liste de lecture restent locales au navigateur. Les chiffres DGS10, DGS2 et DEXUSEU sont des données publiques de la Réserve fédérale via FRED, datées et attribuées ; les autres indices sont des liens uniquement. MarketWatch et TechCrunch ne sont pas inclus dans le flux public, en attendant vérification des droits de rediffusion.
 
-Pour vérifier l'authentification sans données réelles : `python -m marketbrief.fixture` puis `node tests/gate.mjs`. Le service de production n'est pas connecté à ce dépôt public.
+Mise à jour prévue matin et soir avec GitHub Actions. Pour préparer le site sans publier : `python -m marketbrief.public_demo public-site` puis `python -m http.server 8765 --directory public-site`.
+
+Pour tester la règle de protection d'une installation personnelle : `python -m marketbrief.fixture` puis `node tests/gate.mjs`.
 
 ## Sources
 - [Federal Reserve RSS](https://www.federalreserve.gov/feeds/feeds.htm), [ECB RSS](https://www.ecb.europa.eu/home/html/rss.en.html), [BIS RSS](https://www.bis.org/rss)
-- BBC, Financial Times, MarketWatch, TechCrunch (flux publics ; titres/liens pour lecture personnelle).
-- [FRED](https://fred.stlouisfed.org/), avec attribution par série aux producteurs (Fed, S&P Dow Jones Indices, ICE, Cboe). Les droits de redistribution varient : **ce site et son relevé sont destinés à un usage personnel**, ne pas les republier publiquement sans droits. Les données ne sont pas temps réel.
+- BBC et Financial Times (flux RSS publics ; titres/liens attribués, projet public non commercial). MarketWatch et TechCrunch restent uniquement dans le collecteur personnel.
+- [FRED](https://fred.stlouisfed.org/), avec attribution par série aux producteurs (Fed, S&P Dow Jones Indices, ICE, Cboe). Les droits de redistribution varient : la version publique ne republie que les séries DGS10, DGS2, DEXUSEU, identifiées Public Domain: Citation Requested. Les indices propriétaires restent des liens. Les données ne sont pas temps réel.
 - [GitHub Actions — facturation](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [Cloudflare Pages — limites](https://developers.cloudflare.com/pages/platform/limits/), [Workers AI — tarifs](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 
 ## Qualité et limites
