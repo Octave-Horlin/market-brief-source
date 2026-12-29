@@ -84,21 +84,21 @@ def build(now=None):
     return {"version":1,"hosted_mode":True,"public_demo":True,"updated_at":now.isoformat(),
             "articles":articles,"top_ids":chosen,"markets":safe_markets,"sources":sources,
             "quality":"live" if all(x["ok"] for x in sources+safe_markets) else "partial",
-            "summary_mode":"rules","note":"Projet non commercial ; titres et liens vers les éditeurs."}
+            "summary_mode":"rules","note":"Non-commercial project; headlines and publisher links."}
 
 def publish_to_directory(destination, snapshot, source=Path("web")):
     destination=Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     (destination/"data").mkdir(exist_ok=True)
     html = (source/"index.html").read_text(encoding="utf-8")
-    html = html.replace("VEILLE PERSONNELLE · MARCHÉS & MACRO", "VEILLE PUBLIQUE · MARCHÉS & MACRO")
-    html = html.replace("MARKET BRIEF / VEILLE PERSONNELLE", "MARKET BRIEF / PROJET PUBLIC")
-    html = html.replace("Veille personnelle marchés, macroéconomie et risque.", "Veille publique de finance de marché : titres, liens et données macro.")
-    html = html.replace("Les faits à retenir, les liens avec les marchés et les sources à lire.", "Titres sélectionnés et liens directs vers les éditeurs. Les abonnements éventuels sont gérés par chaque éditeur.")
-    html = html.replace("L’IA facultative ne s’active qu’après configuration côté serveur.", "Recherche locale uniquement : aucune clé ni compte requis.")
-    html = html.replace("Usage personnel.", "Projet non commercial. Aucun texte intégral ni extrait; les éditeurs déterminent l’accès aux articles.")
+    html = html.replace("PERSONAL BRIEF · MARKETS & MACRO", "PUBLIC BRIEF · MARKETS & MACRO")
+    html = html.replace("MARKET BRIEF / PERSONAL BRIEF", "MARKET BRIEF / PUBLIC PROJECT")
+    html = html.replace("Personal market, macroeconomic and risk monitor.", "Public market intelligence: headlines, links and macro data.")
+    html = html.replace("Key developments, market context and original sources.", "Curated headlines and direct links to publishers. Subscription access is managed by each publisher.")
+    html = html.replace("Optional AI is enabled only with server-side configuration.", "Local search only: no API key or account required.")
+    html = html.replace("Personal use.", "Non-commercial project. No full article text or excerpts; publishers control article access.")
     html = re.sub(r'<details id="ai-settings">.*?</details>', "", html, count=1, flags=re.S)
-    meta = '<meta name="referrer" content="no-referrer"><meta property="og:title" content="Market Brief — La séance en perspective"><meta property="og:description" content="Veille macro et marchés, liens directs vers les éditeurs."><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; style-src \'self\'; script-src \'self\'; connect-src \'self\'; img-src \'self\' data:; object-src \'none\'; base-uri \'self\'">'
+    meta = '<meta name="referrer" content="no-referrer"><meta property="og:title" content="Market Brief — Markets in perspective"><meta property="og:description" content="Macro and market news, with direct publisher links."><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; style-src \'self\'; script-src \'self\'; connect-src \'self\'; img-src \'self\' data:; object-src \'none\'; base-uri \'self\'">'
     html=html.replace('</head>',meta+'</head>',1)
     (destination/"index.html").write_text(html,encoding="utf-8")
     js=(source/"app.js").read_text(encoding="utf-8")
@@ -108,7 +108,7 @@ def publish_to_directory(destination, snapshot, source=Path("web")):
     js=re.sub(r'^if\(aiToken\)\{.*?\}\s*$',"",js,count=1,flags=re.M)
     assert '/api/ask' not in js and 'Bearer ' not in js
     js=js.replace('bottom.append(el("small",null,a.source+" · "+dt(a.published)),star)',
-                  'bottom.append(el("small",null,a.source+" · "+dt(a.published)),link("Lire l’article ↗",a.url),star)')
+                  'bottom.append(el("small",null,a.source+" · "+dt(a.published)),link("Read article ↗",a.url),star)')
     (destination/"app.js").write_text(js,encoding="utf-8")
     shutil.copyfile(source/"style.css",destination/"style.css")
     (destination/"data"/"latest.json").write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding="utf-8")

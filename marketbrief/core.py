@@ -16,14 +16,14 @@ STOP=set("a an and the of to in as at is are was were for on with by from how wh
 LOW = ("celebrity","influencer","reality tv","recipe","gift guide","harry potter","royal family","horoscope","smoke alarm","christmas blessing","stocks to buy","stocks that insiders love","best stocks","this is a great time to buy","tv prices")
 TRIGGER = ("fomc","policy decision","interest rate decision","cpi","inflation","tariff","capital requirements","trade restrictions","yield curve","credit spread","nonfarm","rate cut","rate hike","central bank")
 CONTEXT = {
- "macro":"À surveiller : anticipations de politique monétaire et croissance.",
- "rates":"À surveiller : évolution de la courbe, duration et attentes de taux.",
- "credit":"À surveiller : coût du financement, spreads et transfert de risque.",
- "equity":"À surveiller : révision des bénéfices, valorisations et appétit pour le risque.",
- "fx":"À surveiller : différentiels de taux et flux de capitaux.",
- "geo":"À surveiller : chaînes d’approvisionnement, prix et prime de risque.",
- "regulation":"À surveiller : exigences prudentielles et contraintes de bilan.",
- "tech":"À surveiller : investissements, marges et valorisations."
+ "macro":"Watch: monetary policy expectations and growth.",
+ "rates":"Watch: yield curve shifts, duration and rate expectations.",
+ "credit":"Watch: funding costs, credit spreads and risk transfer.",
+ "equity":"Watch: earnings revisions, valuations and risk appetite.",
+ "fx":"Watch: interest-rate differentials and capital flows.",
+ "geo":"Watch: supply chains, prices and risk premiums.",
+ "regulation":"Watch: prudential requirements and balance-sheet constraints.",
+ "tech":"Watch: investment, margins and valuations."
 }
 class Text(HTMLParser):
     def __init__(self): super().__init__(convert_charrefs=True); self.parts=[]
@@ -154,7 +154,7 @@ def build(now=None,hosted=False):
     # A quiet holiday can genuinely have no recent material; never backdate or invent news.
     return {"version":1,"hosted_mode":hosted,"updated_at":now.isoformat(),"articles":articles,"top_ids":[a["id"] for a in chosen],"markets":markets,
         "sources":[r[1] for r in results],"quality":"partial" if any(not a["ok"] for _,a in results) or any(not m["ok"] for m in markets) else "live",
-        "summary_mode":"rules","note":"Tri par pertinence et fraîcheur, pas un signal d’achat/vente."}
+        "summary_mode":"rules","note":"Ranked by relevance and recency, not a buy or sell signal."}
 def update(dest):
     path=Path(dest);snap=build(hosted=os.getenv("MARKET_BRIEF_HOSTED") == "1")
     # Do not destroy the previous usable snapshot during a complete outage.

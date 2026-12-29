@@ -5,12 +5,12 @@ await page.goto("http://127.0.0.1:8765");await page.locator("#articles .card").f
 let count=await page.locator(".card").count();assert(count>0);assert.equal(await page.locator(".market").count(),6);
 await page.screenshot({path:process.env.SCREEN_DESKTOP||"/tmp/market-desktop.png",fullPage:false});
 await page.getByRole("button",{name:"Macro",exact:true}).click();assert.equal(await page.getByRole("button",{name:"Macro",exact:true}).getAttribute("aria-pressed"),"true");
-await page.getByRole("button",{name:"Tout",exact:true}).click();
-await page.locator("#q").fill("zero-inexistante-xyz");assert.equal(await page.locator(".card").count(),0);
+await page.getByRole("button",{name:"All",exact:true}).click();
+await page.locator("#q").fill("nonexistent-query-xyz");assert.equal(await page.locator(".card").count(),0);
 await page.locator("#q").fill("");assert.equal(await page.locator(".card").count(),count);
 const star=page.locator(".card button").first();await star.click();await page.locator("#saved").click();assert.equal(await page.locator(".card").count(),1);
 await page.locator("#saved").click();await page.locator("#sort").selectOption("date");assert.equal(await page.locator(".card").count(),count);
-await page.locator("#question").fill("Que surveiller sur les taux ?");await page.locator("#ask button").click();assert.match(await page.locator("#answer").innerText(),/recherche locale|Aucun article/);
+await page.locator("#question").fill("What should I watch in rates?");await page.locator("#ask button").click();assert.match(await page.locator("#answer").innerText(),/local search|No relevant articles/);
 await page.locator("#theme").click();assert(await page.locator("html").evaluate(n=>n.classList.contains("light")));
 await page.locator("#refresh").click();await page.locator(".card").first().waitFor();
 assert.deepEqual(errors,[]);
@@ -18,7 +18,7 @@ let mobile=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTou
 await mobile.goto("http://127.0.0.1:8765");await mobile.locator(".card").first().waitFor();
 assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
 await mobile.screenshot({path:process.env.SCREEN_MOBILE||"/tmp/market-mobile.png",fullPage:false});
-await mobile.getByRole("button",{name:"Crédit",exact:true}).click();assert.equal(await mobile.getByRole("button",{name:"Crédit",exact:true}).getAttribute("aria-pressed"),"true");
-await mobile.route("**/data/latest.json",route=>route.fulfill({status:503,body:"no data"}));await mobile.locator("#refresh").click();await mobile.locator("#error").filter({hasText:"Aucun nouveau relevé disponible"}).waitFor();
+await mobile.getByRole("button",{name:"Credit",exact:true}).click();assert.equal(await mobile.getByRole("button",{name:"Credit",exact:true}).getAttribute("aria-pressed"),"true");
+await mobile.route("**/data/latest.json",route=>route.fulfill({status:503,body:"no data"}));await mobile.locator("#refresh").click();await mobile.locator("#error").filter({hasText:"No fresh snapshot available"}).waitFor();
 assert(await mobile.locator("#error").isVisible());
 console.log("UI: desktop, mobile, filters, search, saves, sort, local assistant, theme, refresh, failed refresh, no overflow — PASS",count,"articles");await b.close()})().catch(err=>{console.error(err);process.exit(1)});

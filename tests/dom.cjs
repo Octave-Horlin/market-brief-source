@@ -12,14 +12,14 @@ async function run(){
  assert.equal($("count").textContent,n+" articles");
  let macro=[...$("categories").children].find(x=>x.textContent==="Macro");
  macro.onclick();assert.equal([...$("categories").children].find(x=>x.textContent==="Macro").getAttribute("aria-pressed"),"true");
- [...$("categories").children].find(x=>x.textContent==="Tout").onclick();
+ [...$("categories").children].find(x=>x.textContent==="All").onclick();
  $("q").value="impossible-query-xyz";$("q").oninput();assert.equal(document.querySelectorAll(".card").length,0);
  $("q").value="";$("q").oninput();assert.equal(document.querySelectorAll(".card").length,n);
  document.querySelector(".card button").onclick();$("saved").onclick();assert.equal(document.querySelectorAll(".card").length,1);$("saved").onclick();
- $("question").value="taux";await $("ask").onsubmit({preventDefault(){}});assert.match($("answer").textContent,/Articles potentiellement|Aucun article/);
+ $("question").value="rates";await $("ask").onsubmit({preventDefault(){}});assert.match($("answer").textContent,/Potentially relevant articles|No relevant articles/);
  $("theme").onclick();assert(document.documentElement.classList.contains("light"));
- fail=true;await $("refresh").onclick();assert.match($("error").textContent,/Aucun nouveau relevé/);assert.equal(document.querySelectorAll(".card").length,n);
- fail=false;snapshot.hosted_mode=true;snapshot.markets=snapshot.markets.map(m=>["SP500","HY","VIX"].includes(m.id)?{id:m.id,label:m.label,source:m.source,url:m.url,ok:true,link_only:true}:m);await $("refresh").onclick();assert.equal([...document.querySelectorAll(".market")].filter(c=>c.textContent.includes("Consulter la cotation à la source")).length,3);assert($("ai-settings").hidden);assert.equal($("aimode").textContent,"Recherche locale");
+ fail=true;await $("refresh").onclick();assert.match($("error").textContent,/No fresh snapshot/);assert.equal(document.querySelectorAll(".card").length,n);
+ fail=false;snapshot.hosted_mode=true;snapshot.markets=snapshot.markets.map(m=>["SP500","HY","VIX"].includes(m.id)?{id:m.id,label:m.label,source:m.source,url:m.url,ok:true,link_only:true}:m);await $("refresh").onclick();assert.equal([...document.querySelectorAll(".market")].filter(c=>c.textContent.includes("View data at source")).length,3);assert($("ai-settings").hidden);assert.equal($("aimode").textContent,"Local search");
  console.log("DOM integration: live snapshot, filters, search, saves, assistant, theme, refresh outage retained and restricted hosted cards — PASS",n,"articles");
 }
 run().catch(e=>{console.error(e);process.exit(1)});

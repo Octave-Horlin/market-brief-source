@@ -1,7 +1,7 @@
 // A separate HTTP authentication gate for every asset on the personal dashboard.
 // A missing credential is always a hard denial. No credential appears in source.
 const encoder=new TextEncoder();
-const deny=(status=401)=>new Response(status===503?'Accès privé non configuré.':'Connexion nécessaire.',{status,headers:{'Cache-Control':'private, no-store','Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex, nofollow',...(status===401?{'WWW-Authenticate':'Basic realm="Market Brief", charset="UTF-8"'}:{})}});
+const deny=(status=401)=>new Response(status===503?'Private access is not configured.':'Sign-in required.',{status,headers:{'Cache-Control':'private, no-store','Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex, nofollow',...(status===401?{'WWW-Authenticate':'Basic realm="Market Brief", charset="UTF-8"'}:{})}});
 async function same(a,b){
   const [x,y]=await Promise.all([crypto.subtle.digest('SHA-256',encoder.encode(a)),crypto.subtle.digest('SHA-256',encoder.encode(b))]);
   let diff=0;const aa=new Uint8Array(x),bb=new Uint8Array(y);for(let i=0;i<aa.length;i++)diff|=aa[i]^bb[i];return diff===0;

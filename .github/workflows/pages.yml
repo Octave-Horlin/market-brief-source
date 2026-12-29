@@ -1,4 +1,4 @@
-name: Site public Market Brief
+name: Market Brief public site
 on:
   push:
     branches: [main]
@@ -19,9 +19,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Tester les règles de publication
+      - name: Test publication rules
         run: python -m unittest discover -s tests -v
-      - name: Créer le site public indépendant
+      - name: Build the independent public site
         run: python -m marketbrief.public_demo public-site
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -36,6 +36,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publier le site public
+      - name: Deploy the public site
         id: deployment
         uses: actions/deploy-pages@v4

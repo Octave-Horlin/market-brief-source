@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {onRequestPost} from "../functions/api/ask.js";
 const q=(token,body={question:"Taux ?" })=>new Request("https://test.invalid/api/ask",{method:"POST",headers:{Authorization:"Bearer "+token},body:JSON.stringify(body)});
-const env={AI:{run:async()=>({response:"Les notes parlent des taux [1]."})},CHAT_TOKEN:"private",AI_MODEL:"test-only",ASSETS:{fetch:async()=>new Response(JSON.stringify({updated_at:new Date().toISOString(),articles:[{title:"Fed policy",source:"Fed",published:"2026-12-26",category:"macro",watch:"watch rates",url:"https://example.org/a",score:7}]}))}};
+const env={AI:{run:async()=>({response:"The notes discuss rates [1]."})},CHAT_TOKEN:"private",AI_MODEL:"test-only",ASSETS:{fetch:async()=>new Response(JSON.stringify({updated_at:new Date().toISOString(),articles:[{title:"Fed policy",source:"Fed",published:"2026-12-26",category:"macro",watch:"watch rates",url:"https://example.org/a",score:7}]}))}};
 assert.equal((await onRequestPost({request:q("private"),env:{}})).status,503);
 assert.equal((await onRequestPost({request:q("wrong"),env})).status,403);
 assert.equal((await onRequestPost({request:q("private",{question:""}),env})).status,400);
